@@ -99,6 +99,7 @@ npm run lint
 ## Documentation
 
 - Architecture: `docs/ARCHITECTURE.md`
+- Operations: `docs/OPERATIONS.md`
 - Contributing: `CONTRIBUTING.md`
 
 ## License
