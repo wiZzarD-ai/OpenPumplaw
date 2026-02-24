@@ -65,6 +65,7 @@ export interface TradeResult {
 
 export interface AgentConfig {
   strategy: 'SNIPER' | 'MOMENTUM' | 'HYBRID';
+  paperTrading: boolean;
   buyAmountSol: number;
   maxPositions: number;
   slippageBps: number;

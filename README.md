@@ -85,6 +85,7 @@ npm run lint
 ## Configuration Notes
 
 - `WALLET_PRIVATE_KEY` must be base58-encoded.
+- Set `PAPER_TRADING=true` to simulate order flow without on-chain execution.
 - Prefer private, low-latency RPC providers for production.
 - `SLIPPAGE_BPS` and `BUY_AMOUNT_SOL` are critical for fills and risk.
 - Use conservative defaults before increasing aggressiveness.
