@@ -31,7 +31,8 @@ export class TxBuilder {
   constructor(
     private connection: Connection,
     private payer: Keypair,
-    private slippageBps: number
+    private slippageBps: number,
+    private paperTrading = false
   ) {}
 
   private async getOrCreateATA(mint: PublicKey): Promise<PublicKey> {
@@ -52,6 +53,19 @@ export class TxBuilder {
   ): Promise<TradeResult> {
     const solLamports = solToLamports(solAmountSol);
     const minOut = applySlippage(minTokensOut, this.slippageBps);
+
+    if (this.paperTrading) {
+      const simSig = `paper-buy-${Date.now()}`;
+      logger.info(
+        `[PAPER] BUY ${mint.toBase58()} amount=${solAmountSol} minOut=${minOut.toString()}`
+      );
+      return {
+        success: true,
+        txSignature: simSig,
+        tokensReceived: minOut,
+        solAmount: solAmountSol,
+      };
+    }
 
     return retryWithBackoff(async () => {
       try {
@@ -124,6 +138,18 @@ export class TxBuilder {
     minSolOut: bigint
   ): Promise<TradeResult> {
     const minSol = applySlippage(minSolOut, this.slippageBps);
+
+    if (this.paperTrading) {
+      const simSig = `paper-sell-${Date.now()}`;
+      logger.info(
+        `[PAPER] SELL ${mint.toBase58()} tokens=${tokenAmount.toString()} minSol=${minSol.toString()}`
+      );
+      return {
+        success: true,
+        txSignature: simSig,
+        solAmount: Number(minSol) / Number(LAMPORTS_PER_SOL),
+      };
+    }
 
     return retryWithBackoff(async () => {
       try {

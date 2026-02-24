@@ -40,7 +40,8 @@ export class OpenClawAgent {
     this.txBuilder = new TxBuilder(
       this.wallet.connection,
       this.wallet.getKeypair(),
-      this.config.slippageBps
+      this.config.slippageBps,
+      this.config.paperTrading
     );
     this.risk = new RiskManager(this.config);
     this.monitor = new PumpFunMonitor(this.config);
@@ -64,7 +65,7 @@ export class OpenClawAgent {
     logger.info(
       `OpenClaw starting | strategy=${this.config.strategy} | buy=${formatSol(
         this.config.buyAmountSol
-      )} | maxPositions=${this.config.maxPositions}`
+      )} | maxPositions=${this.config.maxPositions} | paper=${this.config.paperTrading}`
     );
     await this.wallet.logBalance();
 

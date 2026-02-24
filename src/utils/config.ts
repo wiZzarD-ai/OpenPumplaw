@@ -22,6 +22,7 @@ function getEnvBool(key: string, fallback: boolean): boolean {
 
 export const config: AgentConfig = {
   strategy: (getEnv('STRATEGY', 'SNIPER') as AgentConfig['strategy']),
+  paperTrading: getEnvBool('PAPER_TRADING', false),
   buyAmountSol: getEnvNumber('BUY_AMOUNT_SOL', 0.05),
   maxPositions: getEnvNumber('MAX_POSITIONS', 5),
   slippageBps: getEnvNumber('SLIPPAGE_BPS', 1000),
