@@ -100,6 +100,7 @@ npm run lint
 
 - Architecture: `docs/ARCHITECTURE.md`
 - Contributing: `CONTRIBUTING.md`
+- Security: `SECURITY.md`
 
 ## License
 
