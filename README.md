@@ -1,4 +1,4 @@
-# OpenClaw PumpFun
+# OpenPumpClaw (OpenClaw PumpFun)
 
 OpenClaw-style TypeScript agent for high-volatility token monitoring and automated execution on pump.fun (Solana).
 
@@ -104,4 +104,3 @@ npm run lint
 ## License
 
 MIT
-
